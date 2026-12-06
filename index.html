@@ -67,6 +67,9 @@
         #daily-summary-minrepo-section .dsm-none { color: #94a3b8; font-size: 12px; margin: 4px 0 8px; }
         #daily-summary-minrepo-section details.dsm-details { margin-top: 14px; }
         #daily-summary-minrepo-section details.dsm-details summary { cursor: pointer; color: #7dd3fc; font-size: 12.5px; font-weight: 600; padding: 6px 0; user-select: none; }
+        #ai-summary-text .ai-hl-unit { color: #fb7185; font-weight: 700; }
+        #ai-summary-text .ai-hl-machine { color: #38bdf8; font-weight: 600; }
+        #ai-summary-text .ai-hl-event { color: #34d399; font-weight: 600; }
     </style>
 <!-- DAILY_SUMMARY_MINREPO_STYLE_END -->
 </head>
@@ -137,7 +140,6 @@
 
             <div class="dsm-kpis">
                 <div class="dsm-kpi"><div class="dsm-kpi-label">平均G数</div><div class="dsm-kpi-val">2,399</div></div>
-                <div class="dsm-kpi"><div class="dsm-kpi-label">台数</div><div class="dsm-kpi-val">239台（稼働235）</div></div>
             </div>
 
             <h3 class="dsm-subhead">記号が付いた機種</h3>
@@ -1180,5 +1182,154 @@
             });
         }
     </script>
+<!-- DAILY_SUMMARY_MINREPO_SCRIPT_START -->
+    <script>
+        (function() {
+            const DSM_EVENT_NAMES = ["新台入替 10月連続導入 第2弾 マイジャグラーVI・L魔法少女にあこがれて", "新世紀エヴァンゲリオン ～はじまりの記憶～ パチンコ オススメ機種", "新台入替 P新世紀エヴァンゲリオン -319 RED- 10台導入", "今週のオススメ：スロット 北斗の拳／パチンコ バラエティコーナー", "新世紀エヴァンゲリオン～未来への咆哮～ パチンコ オススメ機種", "オススメ：スロット 北斗の拳／パチンコ バラエティコーナー", "10月 JUGGLER ぶっと推し ジャグラーオススメ", "10月 JUGGLER ぶっと推し／ジャグラーオススメ", "アツ姫編集部来店!! ジャグラーRESEARCH取材", "11月 エランドールへ 高まる季節がやってきた!!", "アツ姫編集部来店!! ジャグラー RESEARCH", "新台入替 マイジャグラーVI増台（連続導入第4弾）", "スロット 東京喰種 リコリス・リコイル オススメ", "スロット 東京喰種・リコリス・リコイル オススメ", "パチンコ 東京喰種 リコリス・リコイル オススメ", "11月エランドール 高まる季節がやってきた!!", "JUGGLER ぶっと推し ジャグラーオススメ", "10月 エランドールで秋の輝きを楽しもう!!", "JUGGLERぶっと推し／ジャグラーオススメ", "ジャグラーRESEARCH アツ姫編集部来店", "10月 エランドールで秋の輝きを楽しもう！", "パチンコ オススメ機種（エヴァンゲリオン）", "スロット オススメ機種 モンキーターンV", "モンキーターンV スロット オススメ機種", "祝福の使者 クロロエンジェルS 来店予定", "オススメ 東京喰種・リコリス・リコイル", "スロット オススメ機種 ミリオンゴッド", "パチンコ オススメ／バラエティコーナー", "東京喰種・リコリス・リコイル オススメ", "祝福の使者 クロロエンジェルS来店予定", "ジャグラー月間 オススメ／ぶっと推し", "スロット オススメ機種 北斗シリーズ", "マイジャグラーVI 連続導入 第1弾", "北斗シリーズ スロット オススメ機種", "祝福の使者 クロロエンジェルS 来店", "アツ姫編集部来店!! 宝玉のリアル", "エランドールで秋の輝きを楽しもう！", "スロット オススメ機種（北斗の拳）", "パチンコ オススメ機種 エヴァ15", "マイジャグラーVI 連続導入第3弾", "祝福の使者 クロロエンジェルS来店", "スロット 北斗シリーズ オススメ", "スロット 東京喰種 オススメ機種", "スロットおすすめ ミリオンゴッド", "パチンコ 東京喰種 オススメ機種", "9月もジャグラー ぶっと推し！", "アツ姫独自取材 宝玉のリアル", "9月もジャグラーぶっと推し", "クロロエンジェルS来店予定", "ジャグラーRESEARCH", "クロロエンジェルS 来店", "ジャグラー月間 オススメ", "スロパチガール 来店取材", "クロロエンジェルS来店", "海週間 オススメ!!", "スロレコ 伝説の刻", "雷鳴の極 来店取材", "スロット新台入替", "ヒカルの一挙両得", "スロレコガール", "宝玉のリアル", "伝説の刻", "新台入替"];
+
+            function escapeRegex(s) {
+                return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            }
+
+            function buildMachineVariants() {
+                const set = new Set();
+                if (typeof rawRecords !== 'undefined' && Array.isArray(rawRecords)) {
+                    for (let i = 0; i < rawRecords.length; i++) {
+                        const raw = String((rawRecords[i] && rawRecords[i].name) || '').trim();
+                        if (raw.length < 2) continue;
+                        set.add(raw);
+                        const stripped = raw.replace(/\([^)]{1,12}\)/g, '').replace(/（[^）]{1,12}）/g, '').replace(/\s{2,}/g, ' ').trim();
+                        if (stripped.length >= 2) {
+                            set.add(stripped);
+                        }
+                    }
+                }
+                return Array.from(set).sort((a, b) => b.length - a.length);
+            }
+
+            function updateWinRateUnitCounts(targetDate) {
+                const winEl = document.getElementById('stat-win-rate');
+                if (!winEl || typeof rawRecords === 'undefined' || !Array.isArray(rawRecords)) return;
+                let detailEl = document.getElementById('stat-win-rate-detail');
+                if (!detailEl) {
+                    detailEl = document.createElement('p');
+                    detailEl.id = 'stat-win-rate-detail';
+                    detailEl.className = 'text-[11px] text-slate-300 mt-1 leading-snug';
+                    winEl.insertAdjacentElement('afterend', detailEl);
+                }
+                const rows = rawRecords.filter(r => r && r.date === targetDate);
+                if (rows.length === 0) {
+                    detailEl.textContent = '';
+                    return;
+                }
+                const plusCount = rows.filter(r => Number(r.diff) > 0).length;
+                const activeCount = rows.filter(r => Number(r.games) > 0).length;
+                detailEl.textContent = plusCount + '/' + rows.length + '台（稼働' + activeCount + '）';
+            }
+
+            let cachedHighlightRe = null;
+            function getHighlightRegex() {
+                if (cachedHighlightRe) return cachedHighlightRe;
+                const machines = buildMachineVariants();
+                const machineSet = new Set(machines);
+                const extraEvents = Array.from(new Set(
+                    (Array.isArray(DSM_EVENT_NAMES) ? DSM_EVENT_NAMES : [])
+                        .map(s => String(s || '').trim())
+                        .filter(s => s.length >= 4 && !machineSet.has(s))
+                )).sort((a, b) => b.length - a.length);
+
+                const eventCues = 'オススメ|推すすめ|推し|来店|取材|景品|入荷|OPEN|新台|入替|周年|感謝|特定日|の付く日|のつく日|伝説|宝玉|リサーチ|RESEARCH|エンジェル|シリーズ';
+                const eventAlts = [
+                    '『[^』]{2,60}』',
+                    '「[^」]{0,60}(?:' + eventCues + ')[^」]{0,60}」',
+                    '(?:アツ姫独自取材|アツ姫編集部来店|スロレコ|クロロエンジェルS\\s*来店|週間\\s*推すすめ！?|月間\\s*推すすめ！?)',
+                ].concat(extraEvents.map(escapeRegex));
+
+                const machineAlts = machines.map(m => {
+                    const esc = escapeRegex(m);
+                    return m.startsWith('スマスロ') ? esc : '(?:スマスロ\\s*)?' + esc;
+                });
+
+                const eventGroup = '(?<evt>' + eventAlts.join('|') + ')';
+                const unitGroup = '(?<unit>(?:#|＃)\\d{1,4}|\\d{1,4}番台)';
+                const machineGroup = machineAlts.length ? '|(?<mach>' + machineAlts.join('|') + ')' : '';
+                cachedHighlightRe = new RegExp(eventGroup + '|' + unitGroup + machineGroup, 'g');
+                return cachedHighlightRe;
+            }
+
+            function highlightAiSummary() {
+                const container = document.getElementById('ai-summary-text');
+                if (!container) return;
+                const re = getHighlightRegex();
+                const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+                const textNodes = [];
+                let node;
+                while ((node = walker.nextNode())) {
+                    const parent = node.parentElement;
+                    if (!parent) continue;
+                    if (parent.closest('.ai-hl-unit, .ai-hl-machine, .ai-hl-event')) continue;
+                    if (node.nodeValue && node.nodeValue.trim()) {
+                        textNodes.push(node);
+                    }
+                }
+                for (let i = 0; i < textNodes.length; i++) {
+                    const tNode = textNodes[i];
+                    const text = tNode.nodeValue;
+                    re.lastIndex = 0;
+                    let match;
+                    let lastIdx = 0;
+                    let frag = null;
+                    while ((match = re.exec(text)) !== null) {
+                        if (!frag) frag = document.createDocumentFragment();
+                        if (match.index > lastIdx) {
+                            frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+                        }
+                        const span = document.createElement('span');
+                        const grp = match.groups || {};
+                        if (grp.evt !== undefined) {
+                            span.className = 'ai-hl-event';
+                        } else if (grp.unit !== undefined) {
+                            span.className = 'ai-hl-unit';
+                        } else {
+                            span.className = 'ai-hl-machine';
+                        }
+                        span.textContent = match[0];
+                        frag.appendChild(span);
+                        lastIdx = match.index + match[0].length;
+                    }
+                    if (frag) {
+                        if (lastIdx < text.length) {
+                            frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+                        }
+                        tNode.parentNode.replaceChild(frag, tNode);
+                    }
+                }
+            }
+
+            function applyEnhancements(targetDate) {
+                if (targetDate) updateWinRateUnitCounts(targetDate);
+                highlightAiSummary();
+            }
+
+            const origUpdate = window.updateDashboardForDate;
+            if (typeof origUpdate === 'function' && !origUpdate.__dsmEnhanced) {
+                const wrapped = function(targetDate) {
+                    const res = origUpdate.apply(this, arguments);
+                    applyEnhancements(targetDate);
+                    return res;
+                };
+                wrapped.__dsmEnhanced = true;
+                window.updateDashboardForDate = wrapped;
+            }
+
+            if (document.readyState !== 'loading') {
+                const ds = document.getElementById('date-select');
+                if (ds && ds.value) {
+                    applyEnhancements(ds.value);
+                }
+            }
+        })();
+    </script>
+<!-- DAILY_SUMMARY_MINREPO_SCRIPT_END -->
 </body>
 </html>
