@@ -49,98 +49,41 @@
 <!-- DAILY_SUMMARY_MINREPO_STYLE_END -->
 <!-- EXPERT_PREDICTION_PANEL_STYLE_START -->
     <style>
-        #expert-prediction-section {
-            background: linear-gradient(180deg, rgba(88, 28, 135, 0.16), rgba(15, 23, 42, 0.72));
-            border: 1px solid rgba(167, 139, 250, 0.30);
+        tr.exp-inline-row td { color: #e9d5ff; }
+        tr.exp-inline-row:hover { background-color: rgba(139, 92, 246, 0.08); }
+        tr.exp-inline-row .exp-inline-name { color: #e9d5ff; font-weight: 600; }
+        tr.exp-inline-row .exp-inline-unit { color: #c4b5fd; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+        tr.exp-inline-row .exp-inline-conf {
+            display: inline-block; font-size: 10px; font-weight: 700; color: #ddd6fe;
+            background: rgba(139, 92, 246, 0.18); border: 1px solid rgba(167, 139, 250, 0.35);
+            padding: 1px 6px; border-radius: 999px;
         }
-        #expert-prediction-section .exp-header {
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-        }
-        #expert-prediction-section .exp-title-group {
-            display: flex; align-items: center; gap: 8px;
-        }
-        #expert-prediction-section .exp-icon {
-            background: rgba(139, 92, 246, 0.18); color: #c4b5fd; border-radius: 8px; padding: 6px; font-size: 14px; line-height: 1;
-        }
-        #expert-prediction-section .exp-rate-pill {
-            font-size: 12px; color: #ddd6fe; background: rgba(139, 92, 246, 0.14);
-            border: 1px solid rgba(167, 139, 250, 0.28); padding: 3px 10px; border-radius: 999px;
-        }
-        #expert-prediction-section .exp-block {
-            background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(167, 139, 250, 0.16);
-            border-radius: 12px; padding: 14px;
-        }
-        #expert-prediction-section .exp-block-head {
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-            margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(167, 139, 250, 0.18);
-        }
-        #expert-prediction-section .exp-block-title {
-            font-size: 14px; font-weight: 700; color: #e9d5ff;
-        }
-        #expert-prediction-section .exp-block-note {
-            font-size: 11px; color: #94a3b8;
-        }
-        #expert-prediction-section .exp-col-title {
-            font-size: 12.5px; font-weight: 700; color: #c4b5fd;
-            border-bottom: 1px solid rgba(167, 139, 250, 0.22); padding-bottom: 4px; margin-bottom: 8px;
-        }
-        #expert-prediction-section .exp-stack {
-            display: flex; flex-direction: column; gap: 8px;
-        }
-        #expert-prediction-section .exp-card {
-            background: rgba(30, 27, 75, 0.35); border: 1px solid rgba(167, 139, 250, 0.22);
-            border-radius: 10px; padding: 10px 12px;
-        }
-        #expert-prediction-section .exp-card-top {
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px;
-        }
-        #expert-prediction-section .exp-badges {
-            display: flex; align-items: center; gap: 6px;
-        }
-        #expert-prediction-section .exp-track-reg {
-            font-size: 11px; font-weight: 700; color: #ddd6fe;
+        tr.exp-inline-row .exp-tag-reg {
+            display: inline-block; font-size: 10px; font-weight: 700; color: #ddd6fe;
             background: rgba(139, 92, 246, 0.24); border: 1px solid rgba(167, 139, 250, 0.45);
-            padding: 1px 8px; border-radius: 999px;
+            padding: 1px 6px; border-radius: 999px; margin-right: 4px;
         }
-        #expert-prediction-section .exp-track-enh {
-            font-size: 11px; font-weight: 700; color: #fde68a;
-            background: rgba(245, 158, 11, 0.20); border: 1px solid rgba(245, 158, 11, 0.45);
-            padding: 1px 8px; border-radius: 999px;
+        tr.exp-inline-row .exp-tag-enh {
+            display: inline-block; font-size: 10px; font-weight: 700; color: #fde68a;
+            background: rgba(245, 158, 11, 0.22); border: 1px solid rgba(245, 158, 11, 0.45);
+            padding: 1px 6px; border-radius: 999px; margin-right: 4px;
         }
-        #expert-prediction-section .exp-conf {
-            font-size: 11.5px; color: #cbd5e1;
+        tr.exp-inline-row .exp-inline-expert { color: #d8b4fe; font-weight: 600; }
+        tr.exp-inline-row .exp-inline-rate { font-size: 11px; color: #c4b5fd; opacity: 0.9; margin-left: 4px; }
+        tr.exp-inline-row .exp-ans-meta { font-size: 11px; color: #c4b5fd; margin-top: 2px; }
+        tr.exp-inline-row .exp-ans-games { font-size: 11px; color: #c4b5fd; }
+        tr.exp-inline-row .exp-ans-hit {
+            display: inline-block; font-size: 10px; font-weight: 700; color: #34d399;
+            background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.42);
+            padding: 1px 6px; border-radius: 999px;
         }
-        #expert-prediction-section .exp-res-hit {
-            font-size: 11px; font-weight: 700; color: #34d399;
-            background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.42);
-            padding: 1px 8px; border-radius: 999px;
+        tr.exp-inline-row .exp-ans-miss {
+            display: inline-block; font-size: 10px; font-weight: 700; color: #d8b4fe;
+            background: rgba(139, 92, 246, 0.16); border: 1px solid rgba(167, 139, 250, 0.35);
+            padding: 1px 6px; border-radius: 999px;
         }
-        #expert-prediction-section .exp-res-miss {
-            font-size: 11px; font-weight: 700; color: #cbd5e1;
-            background: rgba(148, 163, 184, 0.14); border: 1px solid rgba(148, 163, 184, 0.30);
-            padding: 1px 8px; border-radius: 999px;
-        }
-        #expert-prediction-section .exp-machine-row {
-            display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
-        }
-        #expert-prediction-section .exp-unit {
-            font-size: 14px; font-weight: 700; color: #ddd6fe; font-variant-numeric: tabular-nums;
-        }
-        #expert-prediction-section .exp-machine {
-            font-size: 13.5px; font-weight: 600; color: #f8fafc;
-        }
-        #expert-prediction-section .exp-actuals {
-            margin-top: 6px; font-size: 12px; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 12px;
-        }
-        #expert-prediction-section .exp-diff-plus {
-            color: #34d399; font-weight: 600;
-        }
-        #expert-prediction-section .exp-diff-minus {
-            color: #cbd5e1; font-weight: 600;
-        }
-        #expert-prediction-section .exp-empty {
-            font-size: 12px; color: #94a3b8; padding: 10px 4px;
-        }
+        tr.exp-inline-row .exp-diff-plus { color: #34d399; font-weight: 700; }
+        tr.exp-inline-row .exp-diff-minus { color: #d8b4fe; font-weight: 600; }
     </style>
 <!-- EXPERT_PREDICTION_PANEL_STYLE_END -->
 </head>
@@ -256,19 +199,6 @@
                 </div>
             </div>
         </section>
-<!-- EXPERT_PREDICTION_PANEL_SECTION_START -->
-        <section id="expert-prediction-section" class="p-6 glass rounded-2xl space-y-4">
-            <div class="exp-header">
-                <div class="exp-title-group">
-                    <span class="exp-icon">🎓</span>
-                    <h2 class="text-xl font-bold">専門家予想（梅屋シン）</h2>
-                </div>
-                <span class="exp-rate-pill">通常版 直近28日 的中率：<b>32.1%</b>（9/28）</span>
-            </div>
-            <div class="exp-block"><div class="exp-block-head"><h3 class="exp-block-title">明日の予想（2026/12/09 向け）</h3><span class="exp-block-note">※ 強化版は 2026/12/10 向けより掲載開始予定</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div><h4 class="exp-col-title">🤡 ジャグラー系</h4><div class="exp-stack"><div class="exp-card"><div class="exp-card-top"><div class="exp-badges"><span class="exp-track-reg">通常版</span></div><span class="exp-conf">信頼度：<b>高</b></span></div><div class="exp-machine-row"><span class="exp-unit">#55</span><span class="exp-machine">ゴーゴージャグラー3</span></div></div></div></div><div><h4 class="exp-col-title">⚡ スマスロ・その他</h4><p class="exp-empty">該当なし</p></div></div></div>
-            <div class="exp-block"><div class="exp-block-head"><h3 class="exp-block-title">昨日の答え合わせ（2026/12/08 分）</h3><span class="exp-block-note">※ 強化版：精算待ち（初回精算は 2026/12/10 向け分）</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div><h4 class="exp-col-title">🤡 ジャグラー系</h4><div class="exp-stack"><div class="exp-card"><div class="exp-card-top"><div class="exp-badges"><span class="exp-track-reg">通常版</span><span class="exp-res-miss">不的中</span></div></div><div class="exp-machine-row"><span class="exp-unit">#216</span><span class="exp-machine">ハッピージャグラーVIII</span></div><div class="exp-actuals"><span>差枚：<span class="exp-diff-minus">-138枚</span></span><span>G数：<b>314G</b></span></div></div></div></div><div><h4 class="exp-col-title">⚡ スマスロ・その他</h4><p class="exp-empty">該当なし</p></div></div></div>
-        </section>
-<!-- EXPERT_PREDICTION_PANEL_SECTION_END -->
 
         <!-- ④ AI予測答え合わせ ＆ 当日実績分析 -->
         <section class="p-6 glass rounded-2xl space-y-6">
@@ -1308,5 +1238,147 @@
         })();
     </script>
 <!-- DAILY_SUMMARY_MINREPO_SCRIPT_END -->
+<!-- EXPERT_PREDICTION_PANEL_SCRIPT_START -->
+    <script>
+        (function() {
+            const EXP_INLINE_DATA = {"expert": "梅屋シン", "regular_28d": {"n": 28, "hits": 9, "rate": 32.1, "start_date": "2026/11/11", "end_date": "2026/12/08"}, "forecasts_by_pred_date": {"2026/09/20": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "中", "is_juggler": false}], "2026/09/24": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 109, "confidence": "中", "is_juggler": false}], "2026/09/25": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "低", "is_juggler": false}], "2026/09/26": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "低", "is_juggler": false}], "2026/09/27": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 109, "confidence": "低", "is_juggler": false}], "2026/09/28": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "低", "is_juggler": false}], "2026/09/29": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 109, "confidence": "低", "is_juggler": false}], "2026/09/30": [{"track": "通常版", "machine_name": "北斗の拳 転生の章2", "machine_number": 171, "confidence": "低", "is_juggler": false}], "2026/10/01": [{"track": "通常版", "machine_name": "北斗の拳 転生の章2", "machine_number": 171, "confidence": "低", "is_juggler": false}], "2026/10/02": [{"track": "通常版", "machine_name": "北斗の拳 転生の章2", "machine_number": 171, "confidence": "低", "is_juggler": false}], "2026/10/03": [{"track": "通常版", "machine_name": "戦国乙女5 業火を穿つ宿焔の双刃", "machine_number": 63, "confidence": "低", "is_juggler": false}], "2026/10/04": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "中", "is_juggler": false}], "2026/10/05": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "中", "is_juggler": false}], "2026/10/06": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "中", "is_juggler": false}], "2026/10/07": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 161, "confidence": "中", "is_juggler": false}], "2026/10/08": [{"track": "通常版", "machine_name": "獣王", "machine_number": 99, "confidence": "低", "is_juggler": false}], "2026/10/09": [{"track": "通常版", "machine_name": "モンスターハンターライズ：サンブレイク", "machine_number": 101, "confidence": "中", "is_juggler": false}], "2026/10/10": [{"track": "通常版", "machine_name": "モンスターハンターライズ：サンブレイク", "machine_number": 101, "confidence": "中", "is_juggler": false}], "2026/10/11": [{"track": "通常版", "machine_name": "モンスターハンターライズ：サンブレイク", "machine_number": 101, "confidence": "中", "is_juggler": false}], "2026/10/12": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "中", "is_juggler": false}], "2026/10/13": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "中", "is_juggler": false}], "2026/10/14": [{"track": "通常版", "machine_name": "モンスターハンターライズ：サンブレイク", "machine_number": 101, "confidence": "中", "is_juggler": false}], "2026/10/15": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "中", "is_juggler": false}], "2026/10/16": [{"track": "通常版", "machine_name": "モンスターハンターライズ：サンブレイク", "machine_number": 101, "confidence": "中", "is_juggler": false}], "2026/10/17": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "中", "is_juggler": false}], "2026/10/18": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "中", "is_juggler": false}], "2026/10/19": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "中", "is_juggler": false}], "2026/10/20": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "中", "is_juggler": false}], "2026/10/21": [{"track": "通常版", "machine_name": "モンスターハンターライズ：サンブレイク", "machine_number": 101, "confidence": "中", "is_juggler": false}], "2026/10/22": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 109, "confidence": "低", "is_juggler": false}], "2026/10/23": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "低", "is_juggler": false}], "2026/10/24": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "中", "is_juggler": false}], "2026/10/25": [{"track": "通常版", "machine_name": "甲鉄城のカバネリ 海門(うなと)決戦", "machine_number": 189, "confidence": "低", "is_juggler": false}], "2026/10/26": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "中", "is_juggler": false}], "2026/10/27": [{"track": "通常版", "machine_name": "ファンキージャグラー2", "machine_number": 209, "confidence": "中", "is_juggler": true}], "2026/10/28": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "中", "is_juggler": false}], "2026/10/29": [{"track": "通常版", "machine_name": "モンキーターンV", "machine_number": 183, "confidence": "低", "is_juggler": false}], "2026/10/30": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 109, "confidence": "低", "is_juggler": false}], "2026/10/31": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 109, "confidence": "低", "is_juggler": false}], "2026/11/01": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 109, "confidence": "低", "is_juggler": false}], "2026/11/02": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 109, "confidence": "低", "is_juggler": false}], "2026/11/03": [{"track": "通常版", "machine_name": "モンキーターンV", "machine_number": 183, "confidence": "低", "is_juggler": false}], "2026/11/04": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 107, "confidence": "低", "is_juggler": false}], "2026/11/05": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 107, "confidence": "低", "is_juggler": false}], "2026/11/06": [{"track": "通常版", "machine_name": "ハッピージャグラーVIII", "machine_number": 211, "confidence": "低", "is_juggler": true}], "2026/11/07": [{"track": "通常版", "machine_name": "ゴーゴージャグラー3", "machine_number": 48, "confidence": "低", "is_juggler": true}], "2026/11/08": [{"track": "通常版", "machine_name": "青春ブタ野郎はバニーガール先輩の夢を見ない", "machine_number": 109, "confidence": "低", "is_juggler": false}], "2026/11/09": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "低", "is_juggler": false}], "2026/11/10": [{"track": "通常版", "machine_name": "スーパーブラックジャック", "machine_number": 125, "confidence": "低", "is_juggler": false}], "2026/11/11": [{"track": "通常版", "machine_name": "聖闘士星矢 黄金十二宮", "machine_number": 100, "confidence": "低", "is_juggler": false}], "2026/11/12": [{"track": "通常版", "machine_name": "Vivy ‐Fluorite Eye's Song‐", "machine_number": 134, "confidence": "低", "is_juggler": false}], "2026/11/13": [{"track": "通常版", "machine_name": "ゴジラ対エヴァンゲリオン 2", "machine_number": 103, "confidence": "中", "is_juggler": false}], "2026/11/14": [{"track": "通常版", "machine_name": "ゴジラ対エヴァンゲリオン 2", "machine_number": 102, "confidence": "中", "is_juggler": false}], "2026/11/15": [{"track": "通常版", "machine_name": "ゴジラ対エヴァンゲリオン 2", "machine_number": 102, "confidence": "中", "is_juggler": false}], "2026/11/16": [{"track": "通常版", "machine_name": "北斗の拳 転生の章2", "machine_number": 166, "confidence": "中", "is_juggler": false}], "2026/11/17": [{"track": "通常版", "machine_name": "北斗の拳 転生の章2", "machine_number": 167, "confidence": "中", "is_juggler": false}], "2026/11/18": [{"track": "通常版", "machine_name": "北斗の拳 転生の章2", "machine_number": 168, "confidence": "中", "is_juggler": false}], "2026/11/19": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 153, "confidence": "中", "is_juggler": false}], "2026/11/20": [{"track": "通常版", "machine_name": "モンスターハンターライズ：サンブレイク", "machine_number": 96, "confidence": "中", "is_juggler": false}], "2026/11/21": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 153, "confidence": "中", "is_juggler": false}], "2026/11/22": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 153, "confidence": "中", "is_juggler": false}], "2026/11/23": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 158, "confidence": "中", "is_juggler": false}], "2026/11/24": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 107, "confidence": "中", "is_juggler": false}], "2026/11/25": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 154, "confidence": "高", "is_juggler": false}], "2026/11/26": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 158, "confidence": "高", "is_juggler": false}], "2026/11/27": [{"track": "通常版", "machine_name": "ソードアート・オンライン オルタナティブ ガンゲイル・オンライン", "machine_number": 104, "confidence": "高", "is_juggler": false}], "2026/11/28": [{"track": "通常版", "machine_name": "青春ブタ野郎はバニーガール先輩の夢を見ない", "machine_number": 108, "confidence": "高", "is_juggler": false}], "2026/11/29": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 154, "confidence": "高", "is_juggler": false}], "2026/11/30": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 153, "confidence": "高", "is_juggler": false}], "2026/12/01": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 151, "confidence": "高", "is_juggler": false}], "2026/12/02": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 155, "confidence": "中", "is_juggler": false}], "2026/12/03": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 153, "confidence": "高", "is_juggler": false}], "2026/12/04": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 159, "confidence": "高", "is_juggler": false}], "2026/12/05": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 159, "confidence": "高", "is_juggler": false}], "2026/12/06": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 156, "confidence": "高", "is_juggler": false}], "2026/12/07": [{"track": "通常版", "machine_name": "マイジャグラーⅥ", "machine_number": 230, "confidence": "高", "is_juggler": true}], "2026/12/08": [{"track": "通常版", "machine_name": "ハッピージャグラーVIII", "machine_number": 216, "confidence": "高", "is_juggler": true}], "2026/12/09": [{"track": "通常版", "machine_name": "ゴーゴージャグラー3", "machine_number": 55, "confidence": "高", "is_juggler": true}]}, "answers_by_pred_date": {"2026/09/20": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "中", "is_juggler": false, "hit": true, "diff_coins": 3597, "g_games": 8946, "score": null}], "2026/09/24": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 109, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -1925, "g_games": 3354, "score": null}], "2026/09/25": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "低", "is_juggler": false, "hit": true, "diff_coins": 3636, "g_games": 4626, "score": null}], "2026/09/26": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "低", "is_juggler": false, "hit": true, "diff_coins": -3650, "g_games": 8548, "score": null}], "2026/09/27": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 109, "confidence": "低", "is_juggler": false, "hit": true, "diff_coins": -6111, "g_games": 8273, "score": null}], "2026/09/28": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "低", "is_juggler": false, "hit": true, "diff_coins": 1742, "g_games": 3431, "score": null}], "2026/09/29": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 109, "confidence": "低", "is_juggler": false, "hit": false, "diff_coins": -4250, "g_games": 3794, "score": null}], "2026/09/30": [{"track": "通常版", "machine_name": "北斗の拳 転生の章2", "machine_number": 171, "confidence": "低", "is_juggler": false, "hit": true, "diff_coins": -656, "g_games": 6774, "score": null}], "2026/10/01": [{"track": "通常版", "machine_name": "北斗の拳 転生の章2", "machine_number": 171, "confidence": "低", "is_juggler": false, "hit": false, "diff_coins": -403, "g_games": 3842, "score": null}], "2026/10/02": [{"track": "通常版", "machine_name": "北斗の拳 転生の章2", "machine_number": 171, "confidence": "低", "is_juggler": false, "hit": true, "diff_coins": 5222, "g_games": 1461, "score": null}], "2026/10/03": [{"track": "通常版", "machine_name": "戦国乙女5 業火を穿つ宿焔の双刃", "machine_number": 63, "confidence": "低", "is_juggler": false, "hit": false, "diff_coins": -2153, "g_games": 3898, "score": null}], "2026/10/04": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -1144, "g_games": 4978, "score": null}], "2026/10/05": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -5269, "g_games": 4715, "score": null}], "2026/10/06": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -1967, "g_games": 2116, "score": null}], "2026/10/07": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 161, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -1492, "g_games": 1330, "score": null}], "2026/10/08": [{"track": "通常版", "machine_name": "獣王", "machine_number": 99, "confidence": "低", "is_juggler": false, "hit": true, "diff_coins": 1189, "g_games": 4253, "score": null}], "2026/10/09": [{"track": "通常版", "machine_name": "モンスターハンターライズ：サンブレイク", "machine_number": 101, "confidence": "中", "is_juggler": false, "hit": true, "diff_coins": 6583, "g_games": 2554, "score": null}], "2026/10/10": [{"track": "通常版", "machine_name": "モンスターハンターライズ：サンブレイク", "machine_number": 101, "confidence": "中", "is_juggler": false, "hit": true, "diff_coins": 6822, "g_games": 3197, "score": null}], "2026/10/11": [{"track": "通常版", "machine_name": "モンスターハンターライズ：サンブレイク", "machine_number": 101, "confidence": "中", "is_juggler": false, "hit": true, "diff_coins": -3283, "g_games": 6192, "score": null}], "2026/10/12": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "中", "is_juggler": false, "hit": true, "diff_coins": 2300, "g_games": 5067, "score": null}], "2026/10/13": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -575, "g_games": 2601, "score": null}], "2026/10/14": [{"track": "通常版", "machine_name": "モンスターハンターライズ：サンブレイク", "machine_number": 101, "confidence": "中", "is_juggler": false, "hit": true, "diff_coins": 9014, "g_games": 2420, "score": null}], "2026/10/15": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -1678, "g_games": 2631, "score": null}], "2026/10/16": [{"track": "通常版", "machine_name": "モンスターハンターライズ：サンブレイク", "machine_number": 101, "confidence": "中", "is_juggler": false, "hit": true, "diff_coins": 8919, "g_games": 3953, "score": null}], "2026/10/17": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "中", "is_juggler": false, "hit": true, "diff_coins": 6289, "g_games": 4510, "score": null}], "2026/10/18": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "中", "is_juggler": false, "hit": true, "diff_coins": 11881, "g_games": 6485, "score": null}], "2026/10/19": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "中", "is_juggler": false, "hit": true, "diff_coins": 1900, "g_games": 4271, "score": null}], "2026/10/20": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -842, "g_games": 2437, "score": null}], "2026/10/21": [{"track": "通常版", "machine_name": "モンスターハンターライズ：サンブレイク", "machine_number": 101, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -3783, "g_games": 3983, "score": null}], "2026/10/22": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 109, "confidence": "低", "is_juggler": false, "hit": false, "diff_coins": -2433, "g_games": 1987, "score": null}], "2026/10/23": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "低", "is_juggler": false, "hit": true, "diff_coins": 2322, "g_games": 9725, "score": null}], "2026/10/24": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -1742, "g_games": 2258, "score": null}], "2026/10/25": [{"track": "通常版", "machine_name": "甲鉄城のカバネリ 海門(うなと)決戦", "machine_number": 189, "confidence": "低", "is_juggler": false, "hit": false, "diff_coins": -592, "g_games": 4011, "score": null}], "2026/10/26": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -2567, "g_games": 5212, "score": null}], "2026/10/27": [{"track": "通常版", "machine_name": "ファンキージャグラー2", "machine_number": 209, "confidence": "中", "is_juggler": true, "hit": false, "diff_coins": 192, "g_games": 4654, "score": 1.8}], "2026/10/28": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 108, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -4183, "g_games": 5258, "score": null}], "2026/10/29": [{"track": "通常版", "machine_name": "モンキーターンV", "machine_number": 183, "confidence": "低", "is_juggler": false, "hit": false, "diff_coins": 617, "g_games": 887, "score": null}], "2026/10/30": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 109, "confidence": "低", "is_juggler": false, "hit": true, "diff_coins": 2014, "g_games": 4896, "score": null}], "2026/10/31": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 109, "confidence": "低", "is_juggler": false, "hit": true, "diff_coins": 4217, "g_games": 4268, "score": null}], "2026/11/01": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 109, "confidence": "低", "is_juggler": false, "hit": true, "diff_coins": 2292, "g_games": 3163, "score": null}], "2026/11/03": [{"track": "通常版", "machine_name": "モンキーターンV", "machine_number": 183, "confidence": "低", "is_juggler": false, "hit": false, "diff_coins": -863, "g_games": 1153, "score": null}], "2026/11/04": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 107, "confidence": "低", "is_juggler": false, "hit": true, "diff_coins": 6257, "g_games": 5176, "score": null}], "2026/11/05": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 107, "confidence": "低", "is_juggler": false, "hit": false, "diff_coins": -1785, "g_games": 3206, "score": null}], "2026/11/06": [{"track": "通常版", "machine_name": "ハッピージャグラーVIII", "machine_number": 211, "confidence": "低", "is_juggler": true, "hit": false, "diff_coins": 1402, "g_games": 5885, "score": 2.6}], "2026/11/07": [{"track": "通常版", "machine_name": "ゴーゴージャグラー3", "machine_number": 48, "confidence": "低", "is_juggler": true, "hit": false, "diff_coins": -388, "g_games": 878, "score": 0.5}], "2026/11/08": [{"track": "通常版", "machine_name": "青春ブタ野郎はバニーガール先輩の夢を見ない", "machine_number": 109, "confidence": "低", "is_juggler": false, "hit": false, "diff_coins": -6120, "g_games": 5362, "score": null}], "2026/11/09": [{"track": "通常版", "machine_name": "リコリス・リコイル", "machine_number": 165, "confidence": "低", "is_juggler": false, "hit": false, "diff_coins": -503, "g_games": 1059, "score": null}], "2026/11/10": [{"track": "通常版", "machine_name": "スーパーブラックジャック", "machine_number": 125, "confidence": "低", "is_juggler": false, "hit": true, "diff_coins": 4571, "g_games": 761, "score": null}], "2026/11/11": [{"track": "通常版", "machine_name": "聖闘士星矢 黄金十二宮", "machine_number": 100, "confidence": "低", "is_juggler": false, "hit": false, "diff_coins": -913, "g_games": 3369, "score": null}], "2026/11/12": [{"track": "通常版", "machine_name": "Vivy ‐Fluorite Eye's Song‐", "machine_number": 134, "confidence": "低", "is_juggler": false, "hit": false, "diff_coins": -2659, "g_games": 4001, "score": null}], "2026/11/13": [{"track": "通常版", "machine_name": "ゴジラ対エヴァンゲリオン 2", "machine_number": 103, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -2839, "g_games": 3419, "score": null}], "2026/11/14": [{"track": "通常版", "machine_name": "ゴジラ対エヴァンゲリオン 2", "machine_number": 102, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -4514, "g_games": 5808, "score": null}], "2026/11/15": [{"track": "通常版", "machine_name": "ゴジラ対エヴァンゲリオン 2", "machine_number": 102, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -2621, "g_games": 4626, "score": null}], "2026/11/16": [{"track": "通常版", "machine_name": "北斗の拳 転生の章2", "machine_number": 166, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -1690, "g_games": 3164, "score": null}], "2026/11/17": [{"track": "通常版", "machine_name": "北斗の拳 転生の章2", "machine_number": 167, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -561, "g_games": 883, "score": null}], "2026/11/18": [{"track": "通常版", "machine_name": "北斗の拳 転生の章2", "machine_number": 168, "confidence": "中", "is_juggler": false, "hit": true, "diff_coins": 8439, "g_games": 1232, "score": null}], "2026/11/19": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 153, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -1747, "g_games": 1678, "score": null}], "2026/11/20": [{"track": "通常版", "machine_name": "モンスターハンターライズ：サンブレイク", "machine_number": 96, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -981, "g_games": 856, "score": null}], "2026/11/21": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 153, "confidence": "中", "is_juggler": false, "hit": true, "diff_coins": 8048, "g_games": 2517, "score": null}], "2026/11/22": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 153, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -948, "g_games": 1027, "score": null}], "2026/11/23": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 158, "confidence": "中", "is_juggler": false, "hit": true, "diff_coins": 5384, "g_games": 3198, "score": null}], "2026/11/24": [{"track": "通常版", "machine_name": "ソードアート・オンラインII", "machine_number": 107, "confidence": "中", "is_juggler": false, "hit": false, "diff_coins": -3582, "g_games": 4812, "score": null}], "2026/11/25": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 154, "confidence": "高", "is_juggler": false, "hit": false, "diff_coins": 782, "g_games": 1705, "score": null}], "2026/11/26": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 158, "confidence": "高", "is_juggler": false, "hit": true, "diff_coins": -6506, "g_games": 7311, "score": null}], "2026/11/27": [{"track": "通常版", "machine_name": "ソードアート・オンライン オルタナティブ ガンゲイル・オンライン", "machine_number": 104, "confidence": "高", "is_juggler": false, "hit": false, "diff_coins": -894, "g_games": 1318, "score": null}], "2026/11/28": [{"track": "通常版", "machine_name": "青春ブタ野郎はバニーガール先輩の夢を見ない", "machine_number": 108, "confidence": "高", "is_juggler": false, "hit": false, "diff_coins": -1828, "g_games": 1157, "score": null}], "2026/11/29": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 154, "confidence": "高", "is_juggler": false, "hit": false, "diff_coins": -2683, "g_games": 3598, "score": null}], "2026/11/30": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 153, "confidence": "高", "is_juggler": false, "hit": true, "diff_coins": 2501, "g_games": 2628, "score": null}], "2026/12/01": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 151, "confidence": "高", "is_juggler": false, "hit": false, "diff_coins": -1655, "g_games": 1616, "score": null}], "2026/12/02": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 155, "confidence": "中", "is_juggler": false, "hit": true, "diff_coins": 3598, "g_games": 5337, "score": null}], "2026/12/03": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 153, "confidence": "高", "is_juggler": false, "hit": true, "diff_coins": 3922, "g_games": 4851, "score": null}], "2026/12/04": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 159, "confidence": "高", "is_juggler": false, "hit": false, "diff_coins": -1241, "g_games": 3173, "score": null}], "2026/12/05": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 159, "confidence": "高", "is_juggler": false, "hit": true, "diff_coins": 4697, "g_games": 5781, "score": null}], "2026/12/06": [{"track": "通常版", "machine_name": "東京喰種", "machine_number": 156, "confidence": "高", "is_juggler": false, "hit": true, "diff_coins": 4081, "g_games": 3519, "score": null}], "2026/12/07": [{"track": "通常版", "machine_name": "マイジャグラーⅥ", "machine_number": 230, "confidence": "高", "is_juggler": true, "hit": false, "diff_coins": -786, "g_games": 3892, "score": 0.0}], "2026/12/08": [{"track": "通常版", "machine_name": "ハッピージャグラーVIII", "machine_number": 216, "confidence": "高", "is_juggler": true, "hit": false, "diff_coins": -138, "g_games": 314, "score": 0.1666666666666667}]}};
+
+            function escHtml(val) {
+                return String(val == null ? '' : val)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function nextCalendarDate(dateStr) {
+                if (!dateStr) return null;
+                const parts = String(dateStr).split('/');
+                if (parts.length !== 3) return null;
+                const dtObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]) + 1);
+                const y = dtObj.getFullYear();
+                const m = String(dtObj.getMonth() + 1).padStart(2, '0');
+                const d = String(dtObj.getDate()).padStart(2, '0');
+                return `${y}/${m}/${d}`;
+            }
+
+            function resolveNextPredDate(targetDate) {
+                if (typeof rawPredictions !== 'undefined' && Array.isArray(rawPredictions)) {
+                    const dates = Array.from(new Set(rawPredictions.map(p => p && p.date).filter(Boolean))).sort();
+                    const found = dates.find(d => d > targetDate);
+                    if (found) return found;
+                    if (dates.length > 0) return dates[dates.length - 1];
+                }
+                return nextCalendarDate(targetDate);
+            }
+
+            function removeEmptyPlaceholder(tbody) {
+                if (!tbody) return;
+                const rows = tbody.querySelectorAll('tr');
+                if (rows.length === 1 && rows[0].querySelector('td[colspan]')) {
+                    tbody.innerHTML = '';
+                }
+            }
+
+            function trackBadgeHtml(track) {
+                const cls = track === '強化版' ? 'exp-tag-enh' : 'exp-tag-reg';
+                return `<span class="${cls}">${escHtml(track)}</span>`;
+            }
+
+            function renderForecastReasonCell(item) {
+                const expert = escHtml(EXP_INLINE_DATA.expert || '');
+                const badge = trackBadgeHtml(item.track);
+                let rateHtml = '';
+                if (item.track === '通常版' && EXP_INLINE_DATA.regular_28d) {
+                    const s = EXP_INLINE_DATA.regular_28d;
+                    rateHtml = `<span class="exp-inline-rate">（直近28日 ${Number(s.rate).toFixed(1)}%・${s.hits}/${s.n}）</span>`;
+                }
+                return `${badge}<span class="exp-inline-expert">${expert}</span>${rateHtml}`;
+            }
+
+            function appendForecastRows(targetDate) {
+                const nextDate = resolveNextPredDate(targetDate);
+                if (!nextDate) return;
+                const items = (EXP_INLINE_DATA.forecasts_by_pred_date || {})[nextDate] || [];
+                const jugBody = document.getElementById('pred-juggler-body');
+                const othBody = document.getElementById('pred-others-body');
+                items.forEach(item => {
+                    const tbody = item.is_juggler ? jugBody : othBody;
+                    if (!tbody) return;
+                    removeEmptyPlaceholder(tbody);
+                    const tr = document.createElement('tr');
+                    tr.className = 'exp-inline-row';
+                    tr.innerHTML = `
+                        <td class="py-2.5 px-2 exp-inline-name">${escHtml(item.machine_name)}</td>
+                        <td class="py-2.5 px-2 exp-inline-unit">${escHtml(item.machine_number)}</td>
+                        <td class="py-2.5 px-2 text-center"><span class="exp-inline-conf">${escHtml(item.confidence)}</span></td>
+                        <td class="py-2.5 px-2 text-xs">${renderForecastReasonCell(item)}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function appendAnswerRows(targetDate) {
+                const items = (EXP_INLINE_DATA.answers_by_pred_date || {})[targetDate] || [];
+                const jugBody = document.getElementById('ans-juggler-body');
+                const othBody = document.getElementById('ans-others-body');
+                items.forEach(item => {
+                    const tbody = item.is_juggler ? jugBody : othBody;
+                    if (!tbody) return;
+                    removeEmptyPlaceholder(tbody);
+                    const tr = document.createElement('tr');
+                    tr.className = 'exp-inline-row';
+                    const diffVal = Number(item.diff_coins || 0);
+                    const diffText = (diffVal > 0 ? '+' : '') + diffVal.toLocaleString() + '枚';
+                    const diffCls = diffVal > 0 ? 'exp-diff-plus' : 'exp-diff-minus';
+                    const gamesText = Number(item.g_games || 0).toLocaleString() + 'G';
+                    const scoreText = (item.score !== null && item.score !== undefined) ? Number(item.score).toFixed(1) : '-';
+                    const resBadge = item.hit
+                        ? '<span class="exp-ans-hit">的中</span>'
+                        : '<span class="exp-ans-miss">不的中</span>';
+                    tr.innerHTML = `
+                        <td class="py-2.5 px-2">
+                            <div class="exp-inline-name">${escHtml(item.machine_number)}番 (${escHtml(item.machine_name)})</div>
+                            <div class="exp-ans-meta">${trackBadgeHtml(item.track)}${escHtml(EXP_INLINE_DATA.expert || '')}</div>
+                        </td>
+                        <td class="py-2.5 px-2 text-center"><span class="exp-inline-conf">${escHtml(item.confidence)}</span></td>
+                        <td class="py-2.5 px-2 text-right">
+                            <div class="font-mono ${diffCls}">${diffText}</div>
+                            <div class="exp-ans-games font-mono">${gamesText}</div>
+                        </td>
+                        <td class="py-2.5 px-2 text-center exp-inline-unit">${scoreText}</td>
+                        <td class="py-2.5 px-2 text-center">${resBadge}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function applyExpertInlineRows(targetDate) {
+                document.querySelectorAll('tr.exp-inline-row').forEach(el => el.remove());
+                if (!targetDate) return;
+                appendForecastRows(targetDate);
+                appendAnswerRows(targetDate);
+            }
+
+            const prevUpdate = window.updateDashboardForDate;
+            if (typeof prevUpdate === 'function' && !prevUpdate.__expInlineEnhanced) {
+                const wrapped = function(targetDate) {
+                    const res = prevUpdate.apply(this, arguments);
+                    applyExpertInlineRows(targetDate);
+                    return res;
+                };
+                wrapped.__expInlineEnhanced = true;
+                window.updateDashboardForDate = wrapped;
+            }
+
+            if (document.readyState !== 'loading') {
+                const ds = document.getElementById('date-select');
+                if (ds && ds.value) {
+                    applyExpertInlineRows(ds.value);
+                }
+            }
+        })();
+    </script>
+<!-- EXPERT_PREDICTION_PANEL_SCRIPT_END -->
 </body>
 </html>
