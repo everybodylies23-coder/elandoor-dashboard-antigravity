@@ -34,39 +34,6 @@
     </style>
 <!-- DAILY_SUMMARY_MINREPO_STYLE_START -->
     <style>
-        #daily-summary-minrepo-section .dsm-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-        #daily-summary-minrepo-section .dsm-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-        #daily-summary-minrepo-section .dsm-badge { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
-        #daily-summary-minrepo-section .dsm-date { font-size: 12px; color: #94a3b8; }
-        #daily-summary-minrepo-section .dsm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 14px; }
-        #daily-summary-minrepo-section .dsm-kpi { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 10px; padding: 10px 12px; }
-        #daily-summary-minrepo-section .dsm-kpi-label { font-size: 11px; color: #94a3b8; }
-        #daily-summary-minrepo-section .dsm-kpi-val { font-size: 16px; font-weight: 700; color: #f8fafc; margin-top: 2px; }
-        #daily-summary-minrepo-section .dsm-subhead { font-size: 13px; font-weight: 700; color: #e2e8f0; margin: 16px 0 8px; border-left: 3px solid #38bdf8; padding-left: 8px; }
-        #daily-summary-minrepo-section .dsm-table-wrap { overflow-x: auto; }
-        #daily-summary-minrepo-section table.dsm-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-        #daily-summary-minrepo-section table.dsm-table th,
-        #daily-summary-minrepo-section table.dsm-table td { padding: 6px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); text-align: right; white-space: nowrap; }
-        #daily-summary-minrepo-section table.dsm-table th { color: #94a3b8; font-weight: 600; background: rgba(15, 23, 42, 0.45); }
-        #daily-summary-minrepo-section table.dsm-table td { color: #e2e8f0; }
-        #daily-summary-minrepo-section table.dsm-table td.dsm-left,
-        #daily-summary-minrepo-section table.dsm-table th.dsm-left { text-align: left; white-space: normal; }
-        #daily-summary-minrepo-section table.dsm-table td.dsm-center,
-        #daily-summary-minrepo-section table.dsm-table th.dsm-center { text-align: center; }
-        #daily-summary-minrepo-section .dsm-plus { color: #34d399; font-weight: 600; }
-        #daily-summary-minrepo-section .dsm-minus { color: #fb7185; font-weight: 600; }
-        #daily-summary-minrepo-section .dsm-mark { font-weight: 700; font-size: 13px; }
-        #daily-summary-minrepo-section .dsm-m-star2 { color: #facc15; }
-        #daily-summary-minrepo-section .dsm-m-star1 { color: #c084fc; }
-        #daily-summary-minrepo-section .dsm-m-double { color: #fb7185; }
-        #daily-summary-minrepo-section .dsm-m-circle { color: #60a5fa; }
-        #daily-summary-minrepo-section .dsm-m-tri { color: #fb923c; }
-        #daily-summary-minrepo-section .dsm-m-batsu { color: #fb7185; }
-        #daily-summary-minrepo-section .dsm-m-other { color: #93c5fd; }
-        #daily-summary-minrepo-section .dsm-nomark { color: #64748b; }
-        #daily-summary-minrepo-section .dsm-none { color: #94a3b8; font-size: 12px; margin: 4px 0 8px; }
-        #daily-summary-minrepo-section details.dsm-details { margin-top: 14px; }
-        #daily-summary-minrepo-section details.dsm-details summary { cursor: pointer; color: #7dd3fc; font-size: 12.5px; font-weight: 600; padding: 6px 0; user-select: none; }
         #ai-summary-text .ai-hl-unit { color: #fb7185; font-weight: 700; }
         #ai-summary-text .ai-hl-machine { color: #38bdf8; font-weight: 600; }
         #ai-summary-text .ai-hl-event { color: #34d399; font-weight: 600; }
@@ -80,6 +47,102 @@
         }
     </style>
 <!-- DAILY_SUMMARY_MINREPO_STYLE_END -->
+<!-- EXPERT_PREDICTION_PANEL_STYLE_START -->
+    <style>
+        #expert-prediction-section {
+            background: linear-gradient(180deg, rgba(88, 28, 135, 0.16), rgba(15, 23, 42, 0.72));
+            border: 1px solid rgba(167, 139, 250, 0.30);
+        }
+        #expert-prediction-section .exp-header {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+        }
+        #expert-prediction-section .exp-title-group {
+            display: flex; align-items: center; gap: 8px;
+        }
+        #expert-prediction-section .exp-icon {
+            background: rgba(139, 92, 246, 0.18); color: #c4b5fd; border-radius: 8px; padding: 6px; font-size: 14px; line-height: 1;
+        }
+        #expert-prediction-section .exp-rate-pill {
+            font-size: 12px; color: #ddd6fe; background: rgba(139, 92, 246, 0.14);
+            border: 1px solid rgba(167, 139, 250, 0.28); padding: 3px 10px; border-radius: 999px;
+        }
+        #expert-prediction-section .exp-block {
+            background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(167, 139, 250, 0.16);
+            border-radius: 12px; padding: 14px;
+        }
+        #expert-prediction-section .exp-block-head {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+            margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(167, 139, 250, 0.18);
+        }
+        #expert-prediction-section .exp-block-title {
+            font-size: 14px; font-weight: 700; color: #e9d5ff;
+        }
+        #expert-prediction-section .exp-block-note {
+            font-size: 11px; color: #94a3b8;
+        }
+        #expert-prediction-section .exp-col-title {
+            font-size: 12.5px; font-weight: 700; color: #c4b5fd;
+            border-bottom: 1px solid rgba(167, 139, 250, 0.22); padding-bottom: 4px; margin-bottom: 8px;
+        }
+        #expert-prediction-section .exp-stack {
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        #expert-prediction-section .exp-card {
+            background: rgba(30, 27, 75, 0.35); border: 1px solid rgba(167, 139, 250, 0.22);
+            border-radius: 10px; padding: 10px 12px;
+        }
+        #expert-prediction-section .exp-card-top {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px;
+        }
+        #expert-prediction-section .exp-badges {
+            display: flex; align-items: center; gap: 6px;
+        }
+        #expert-prediction-section .exp-track-reg {
+            font-size: 11px; font-weight: 700; color: #ddd6fe;
+            background: rgba(139, 92, 246, 0.24); border: 1px solid rgba(167, 139, 250, 0.45);
+            padding: 1px 8px; border-radius: 999px;
+        }
+        #expert-prediction-section .exp-track-enh {
+            font-size: 11px; font-weight: 700; color: #fde68a;
+            background: rgba(245, 158, 11, 0.20); border: 1px solid rgba(245, 158, 11, 0.45);
+            padding: 1px 8px; border-radius: 999px;
+        }
+        #expert-prediction-section .exp-conf {
+            font-size: 11.5px; color: #cbd5e1;
+        }
+        #expert-prediction-section .exp-res-hit {
+            font-size: 11px; font-weight: 700; color: #34d399;
+            background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.42);
+            padding: 1px 8px; border-radius: 999px;
+        }
+        #expert-prediction-section .exp-res-miss {
+            font-size: 11px; font-weight: 700; color: #cbd5e1;
+            background: rgba(148, 163, 184, 0.14); border: 1px solid rgba(148, 163, 184, 0.30);
+            padding: 1px 8px; border-radius: 999px;
+        }
+        #expert-prediction-section .exp-machine-row {
+            display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
+        }
+        #expert-prediction-section .exp-unit {
+            font-size: 14px; font-weight: 700; color: #ddd6fe; font-variant-numeric: tabular-nums;
+        }
+        #expert-prediction-section .exp-machine {
+            font-size: 13.5px; font-weight: 600; color: #f8fafc;
+        }
+        #expert-prediction-section .exp-actuals {
+            margin-top: 6px; font-size: 12px; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 12px;
+        }
+        #expert-prediction-section .exp-diff-plus {
+            color: #34d399; font-weight: 600;
+        }
+        #expert-prediction-section .exp-diff-minus {
+            color: #cbd5e1; font-weight: 600;
+        }
+        #expert-prediction-section .exp-empty {
+            font-size: 12px; color: #94a3b8; padding: 10px 4px;
+        }
+    </style>
+<!-- EXPERT_PREDICTION_PANEL_STYLE_END -->
 </head>
 <body class="min-h-screen p-4 md:p-8">
     <div class="max-w-4xl mx-auto space-y-6">
@@ -132,116 +195,6 @@
                 該当日の総括データがありません。
             </div>
         </section>
-<!-- DAILY_SUMMARY_MINREPO_SECTION_START -->
-        <!-- Daily Summary (Minrepo-style) -->
-        <section id="daily-summary-minrepo-section" class="glass rounded-2xl p-6 shadow-xl space-y-4">
-            <div class="dsm-head">
-                <div class="dsm-title-wrap">
-                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                        <span class="w-2 h-6 bg-sky-400 rounded-full"></span>
-                        日次まとめ（みんレポ風）
-                    </h2>
-                    <span class="dsm-badge">通常日</span>
-                </div>
-                <div class="dsm-date">対象日：2026-12-08（火）</div>
-            </div>
-
-            <div class="dsm-kpis">
-                <div class="dsm-kpi"><div class="dsm-kpi-label">平均G数</div><div class="dsm-kpi-val">1,633</div></div>
-            </div>
-
-            <h3 class="dsm-subhead">記号が付いた機種</h3>
-            <div class="dsm-table-wrap"><table class="dsm-table"><thead><tr><th class="dsm-center">記号</th><th class="dsm-left">機種名</th><th>台数</th><th>平均G</th><th>出率</th><th>勝率</th><th>総差枚</th></tr></thead><tbody><tr><td class="dsm-center"><span class="dsm-mark dsm-m-star1">★</span></td><td class="dsm-left">牙狼 闇を照らす者</td><td>1</td><td>2,424</td><td>154.6%</td><td>100.0%</td><td class="dsm-plus">+3,974</td></tr>
-<tr><td class="dsm-center"><span class="dsm-mark dsm-m-star1">★</span></td><td class="dsm-left">彼女、お借りします</td><td>1</td><td>3,164</td><td>153.8%</td><td>100.0%</td><td class="dsm-plus">+5,104</td></tr>
-<tr><td class="dsm-center"><span class="dsm-mark dsm-m-tri">▲</span></td><td class="dsm-left">青春ブタ野郎はバニーガール先輩の夢を見ない</td><td>2</td><td>1,978</td><td>133.5%</td><td>50.0%</td><td class="dsm-plus">+3,978</td></tr>
-<tr><td class="dsm-center"><span class="dsm-mark dsm-m-tri">▲</span></td><td class="dsm-left">押忍！番長番付</td><td>3</td><td>8,730</td><td>110.5%</td><td>66.7%</td><td class="dsm-plus">+8,285</td></tr>
-<tr><td class="dsm-center"><span class="dsm-mark dsm-m-circle">○</span></td><td class="dsm-left">クレアの秘宝伝 ～はじまりの扉と太陽の石～ ボーナストリガーver.</td><td>2</td><td>2,346</td><td>108.6%</td><td>100.0%</td><td class="dsm-plus">+1,204</td></tr></tbody></table></div>
-
-            <h3 class="dsm-subhead">末尾別</h3>
-            <div class="dsm-table-wrap"><table class="dsm-table"><thead><tr><th class="dsm-left">末尾</th><th class="dsm-center">記号</th><th>総差枚</th><th>平均G</th><th>出率</th><th>勝率</th></tr></thead><tbody><tr><td class="dsm-left">末尾0</td><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-minus">-10,830</td><td>1,111</td><td>85.9%</td><td>17.4%</td></tr><tr><td class="dsm-left">末尾1</td><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-minus">-682</td><td>1,634</td><td>99.4%</td><td>29.2%</td></tr><tr><td class="dsm-left">末尾2</td><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-minus">-10,916</td><td>1,444</td><td>89.5%</td><td>16.7%</td></tr><tr><td class="dsm-left">末尾3</td><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-minus">-13,441</td><td>2,057</td><td>90.9%</td><td>16.7%</td></tr><tr><td class="dsm-left">末尾4</td><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-plus">+2,170</td><td>2,003</td><td>101.5%</td><td>37.5%</td></tr><tr><td class="dsm-left">末尾5</td><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-minus">-4,003</td><td>2,054</td><td>97.3%</td><td>20.8%</td></tr><tr><td class="dsm-left">末尾6</td><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-plus">+13,687</td><td>1,358</td><td>114.0%</td><td>33.3%</td></tr><tr><td class="dsm-left">末尾7</td><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-minus">-652</td><td>1,491</td><td>99.4%</td><td>37.5%</td></tr><tr><td class="dsm-left">末尾8</td><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-minus">-5,456</td><td>1,512</td><td>95.0%</td><td>33.3%</td></tr><tr><td class="dsm-left">末尾9</td><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-plus">+3,646</td><td>1,644</td><td>103.1%</td><td>29.2%</td></tr></tbody></table></div>
-
-            <h3 class="dsm-subhead">吸い込み台（×台）</h3>
-            <div class="dsm-table-wrap"><table class="dsm-table"><thead><tr><th class="dsm-center">印</th><th class="dsm-left">台</th><th>差枚</th><th>G数</th></tr></thead><tbody><tr><td class="dsm-center"><span class="dsm-mark dsm-m-batsu">×1</span></td><td class="dsm-left">ソードアート・オンラインII 107番台</td><td class="dsm-minus">-4,026</td><td>5,751</td></tr><tr><td class="dsm-center"><span class="dsm-mark dsm-m-batsu">×2</span></td><td class="dsm-left">北斗の拳 転生の章2 168番台</td><td class="dsm-minus">-3,248</td><td>4,184</td></tr><tr><td class="dsm-center"><span class="dsm-mark dsm-m-batsu">×3</span></td><td class="dsm-left">アサルトリリィ 133番台</td><td class="dsm-minus">-3,135</td><td>5,329</td></tr></tbody></table></div>
-
-            <h3 class="dsm-subhead">前日の×台は翌日どうだったか（×台翌日）</h3>
-            <div class="dsm-table-wrap"><table class="dsm-table"><thead><tr><th class="dsm-center">印</th><th class="dsm-left">台</th><th class="dsm-left">備考</th></tr></thead><tbody><tr><td class="dsm-center"><span class="dsm-mark dsm-m-batsu">×1</span></td><td class="dsm-left">戦国乙女5 業火を穿つ宿焔の双刃 66番台</td><td class="dsm-left">前日 -4,375枚 → 翌日 +294枚<span class="dsm-plus"><b>（出た）</b></span></td></tr><tr><td class="dsm-center"><span class="dsm-mark dsm-m-batsu">×2</span></td><td class="dsm-left">東京喰種 153番台</td><td class="dsm-left">前日 -3,450枚 → 翌日 +1,293枚<span class="dsm-plus"><b>（出た）</b></span></td></tr><tr><td class="dsm-center"><span class="dsm-mark dsm-m-batsu">×3</span></td><td class="dsm-left">牙狼 闇を照らす者 135番台</td><td class="dsm-left">前日 -3,269枚 → 翌日 +3,974枚<span class="dsm-plus"><b>（出た）</b></span></td></tr></tbody></table></div>
-
-            <h3 class="dsm-subhead">連連台（2日連続 2,000G＆+1,000枚）</h3>
-            <div class="dsm-table-wrap"><table class="dsm-table"><thead><tr><th class="dsm-left">台</th><th>当日差枚</th><th class="dsm-left">備考</th></tr></thead><tbody><tr><td class="dsm-left">押忍！番長番付 165番台</td><td class="dsm-plus">+4,536</td><td class="dsm-left">2日連続／期間合計 +8,477枚</td></tr></tbody></table></div>
-
-            <details class="dsm-details"><summary>機種別すべて（出率順・全71機種）</summary><div class="dsm-table-wrap"><table class="dsm-table"><thead><tr><th class="dsm-center">記号</th><th class="dsm-left">機種名</th><th>台数</th><th>平均G</th><th>出率</th><th>勝率</th><th>総差枚</th></tr></thead><tbody><tr><td class="dsm-center"><span class="dsm-mark dsm-m-star1">★</span></td><td class="dsm-left">牙狼 闇を照らす者</td><td>1</td><td>2,424</td><td>154.6%</td><td>100.0%</td><td class="dsm-plus">+3,974</td></tr>
-<tr><td class="dsm-center"><span class="dsm-mark dsm-m-star1">★</span></td><td class="dsm-left">彼女、お借りします</td><td>1</td><td>3,164</td><td>153.8%</td><td>100.0%</td><td class="dsm-plus">+5,104</td></tr>
-<tr><td class="dsm-center"><span class="dsm-mark dsm-m-tri">▲</span></td><td class="dsm-left">青春ブタ野郎はバニーガール先輩の夢を見ない</td><td>2</td><td>1,978</td><td>133.5%</td><td>50.0%</td><td class="dsm-plus">+3,978</td></tr>
-<tr><td class="dsm-center"><span class="dsm-mark dsm-m-tri">▲</span></td><td class="dsm-left">押忍！番長番付</td><td>3</td><td>8,730</td><td>110.5%</td><td>66.7%</td><td class="dsm-plus">+8,285</td></tr>
-<tr><td class="dsm-center"><span class="dsm-mark dsm-m-circle">○</span></td><td class="dsm-left">クレアの秘宝伝 ～はじまりの扉と太陽の石～ ボーナストリガーver.</td><td>2</td><td>2,346</td><td>108.6%</td><td>100.0%</td><td class="dsm-plus">+1,204</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">スマスロ秘宝伝</td><td>1</td><td>1,636</td><td>290.6%</td><td>100.0%</td><td class="dsm-plus">+9,354</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">スーパーブラックジャック</td><td>2</td><td>305</td><td>230.5%</td><td>50.0%</td><td class="dsm-plus">+2,389</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">バイオハザード RE:3</td><td>2</td><td>99</td><td>223.9%</td><td>50.0%</td><td class="dsm-plus">+732</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">真・一騎当千</td><td>1</td><td>1,960</td><td>147.4%</td><td>100.0%</td><td class="dsm-plus">+2,789</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">SHAKE BONUS TRIGGER</td><td>1</td><td>492</td><td>132.0%</td><td>100.0%</td><td class="dsm-plus">+473</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ミリオンゴッド‐神々の軌跡‐</td><td>5</td><td>1,325</td><td>124.3%</td><td>40.0%</td><td class="dsm-plus">+4,834</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">やじきた道中記参る！</td><td>2</td><td>1,079</td><td>117.4%</td><td>100.0%</td><td class="dsm-plus">+1,126</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">新鬼武者3</td><td>2</td><td>479</td><td>112.3%</td><td>50.0%</td><td class="dsm-plus">+354</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">戦国乙女5 業火を穿つ宿焔の双刃</td><td>4</td><td>1,441</td><td>107.9%</td><td>50.0%</td><td class="dsm-plus">+1,358</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">戦国コレクション6</td><td>1</td><td>600</td><td>107.4%</td><td>100.0%</td><td class="dsm-plus">+134</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">沖ドキ!GOLD</td><td>7</td><td>1,038</td><td>106.5%</td><td>57.1%</td><td class="dsm-plus">+1,414</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">アレックス ブライト</td><td>2</td><td>1,250</td><td>105.8%</td><td>100.0%</td><td class="dsm-plus">+438</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">スマスロ炎炎ノ消防隊2</td><td>3</td><td>2,140</td><td>104.3%</td><td>33.3%</td><td class="dsm-plus">+830</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ジャグラーガールズ</td><td>4</td><td>1,579</td><td>103.0%</td><td>25.0%</td><td class="dsm-plus">+569</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">北斗の拳 転生の章2</td><td>6</td><td>2,197</td><td>102.8%</td><td>33.3%</td><td class="dsm-plus">+1,090</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">マイジャグラーⅥ</td><td>30</td><td>2,680</td><td>101.7%</td><td>36.7%</td><td class="dsm-plus">+4,080</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">快盗天使ツインエンジェル2</td><td>1</td><td>7,295</td><td>99.5%</td><td>0.0%</td><td class="dsm-minus">-111</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">真打 吉宗</td><td>2</td><td>1,461</td><td>99.4%</td><td>50.0%</td><td class="dsm-minus">-55</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ゴーゴージャグラー3</td><td>13</td><td>1,819</td><td>96.7%</td><td>15.4%</td><td class="dsm-minus">-2,365</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ネオアイムジャグラーEX</td><td>10</td><td>1,980</td><td>96.5%</td><td>30.0%</td><td class="dsm-minus">-2,075</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">モンキーターンV</td><td>8</td><td>1,568</td><td>95.3%</td><td>37.5%</td><td class="dsm-minus">-1,759</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">甲鉄城のカバネリ 海門(うなと)決戦</td><td>8</td><td>495</td><td>94.9%</td><td>25.0%</td><td class="dsm-minus">-606</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ハッピージャグラーVIII</td><td>8</td><td>1,139</td><td>94.0%</td><td>12.5%</td><td class="dsm-minus">-1,632</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ファンキージャグラー2</td><td>4</td><td>977</td><td>93.0%</td><td>25.0%</td><td class="dsm-minus">-822</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ミスタージャグラー</td><td>4</td><td>1,886</td><td>92.8%</td><td>25.0%</td><td class="dsm-minus">-1,630</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">戦国乙女4 戦乱に閃く炯眼の軍師</td><td>3</td><td>304</td><td>89.9%</td><td>0.0%</td><td class="dsm-minus">-276</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">スマスロ ハナビ</td><td>2</td><td>2,222</td><td>89.8%</td><td>0.0%</td><td class="dsm-minus">-1,354</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">いざ！番長</td><td>1</td><td>1,797</td><td>88.3%</td><td>0.0%</td><td class="dsm-minus">-632</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">アサルトリリィ</td><td>2</td><td>5,191</td><td>87.2%</td><td>0.0%</td><td class="dsm-minus">-3,974</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">リコリス・リコイル</td><td>6</td><td>640</td><td>87.1%</td><td>50.0%</td><td class="dsm-minus">-1,482</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">見える子ちゃん</td><td>2</td><td>1,141</td><td>86.8%</td><td>0.0%</td><td class="dsm-minus">-902</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">スマスロ北斗の拳</td><td>4</td><td>1,197</td><td>85.9%</td><td>50.0%</td><td class="dsm-minus">-2,027</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">東京喰種</td><td>9</td><td>1,460</td><td>85.9%</td><td>11.1%</td><td class="dsm-minus">-5,566</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">バーサスリヴァイズ</td><td>1</td><td>472</td><td>85.9%</td><td>0.0%</td><td class="dsm-minus">-200</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ゼーガペインETR</td><td>2</td><td>4,527</td><td>85.7%</td><td>0.0%</td><td class="dsm-minus">-3,885</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">バイオハザード5</td><td>1</td><td>2,056</td><td>84.7%</td><td>0.0%</td><td class="dsm-minus">-943</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">モンスターハンターライズ：サンブレイク</td><td>3</td><td>1,943</td><td>84.6%</td><td>33.3%</td><td class="dsm-minus">-2,691</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">タコスロ</td><td>1</td><td>976</td><td>82.4%</td><td>0.0%</td><td class="dsm-minus">-514</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ソードアート・オンライン オルタナティブ ガンゲイル・オンライン</td><td>2</td><td>1,827</td><td>81.4%</td><td>0.0%</td><td class="dsm-minus">-2,037</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">獣王</td><td>3</td><td>3,036</td><td>81.3%</td><td>0.0%</td><td class="dsm-minus">-5,104</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">沖ドキ!ゴージャス 25Φ</td><td>4</td><td>1,656</td><td>80.9%</td><td>25.0%</td><td class="dsm-minus">-3,794</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">攻殻機動隊</td><td>1</td><td>2,129</td><td>79.8%</td><td>0.0%</td><td class="dsm-minus">-1,293</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ソードアート・オンラインII</td><td>2</td><td>3,930</td><td>79.5%</td><td>0.0%</td><td class="dsm-minus">-4,825</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">押忍!番長ZERO</td><td>1</td><td>1,352</td><td>78.7%</td><td>0.0%</td><td class="dsm-minus">-865</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ゴジラ対エヴァンゲリオン 2</td><td>3</td><td>1,799</td><td>78.6%</td><td>0.0%</td><td class="dsm-minus">-3,458</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ゴッドイーター リザレクション</td><td>4</td><td>659</td><td>78.2%</td><td>25.0%</td><td class="dsm-minus">-1,727</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ケロット5</td><td>1</td><td>1,452</td><td>77.8%</td><td>0.0%</td><td class="dsm-minus">-969</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">マギアレコード 魔法少女まどか☆マギカ外伝</td><td>3</td><td>253</td><td>76.8%</td><td>33.3%</td><td class="dsm-minus">-529</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">聖闘士星矢 黄金十二宮</td><td>2</td><td>2,178</td><td>76.5%</td><td>0.0%</td><td class="dsm-minus">-3,072</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ニューパルサーSP4 with 太鼓の達人</td><td>1</td><td>1,344</td><td>75.4%</td><td>0.0%</td><td class="dsm-minus">-992</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">化物語</td><td>2</td><td>994</td><td>72.5%</td><td>0.0%</td><td class="dsm-minus">-1,641</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">クランキークレスト</td><td>1</td><td>448</td><td>72.5%</td><td>0.0%</td><td class="dsm-minus">-370</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">スマスロ サンダーV</td><td>2</td><td>466</td><td>70.9%</td><td>0.0%</td><td class="dsm-minus">-813</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">とある魔術の禁書目録2</td><td>2</td><td>913</td><td>70.0%</td><td>0.0%</td><td class="dsm-minus">-1,643</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">バジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION</td><td>4</td><td>131</td><td>68.9%</td><td>0.0%</td><td class="dsm-minus">-490</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">かぐや様は告らせたい</td><td>3</td><td>133</td><td>67.5%</td><td>0.0%</td><td class="dsm-minus">-388</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ワールドダイスター</td><td>1</td><td>387</td><td>64.9%</td><td>0.0%</td><td class="dsm-minus">-408</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">チバリヨ2プラス</td><td>1</td><td>2,695</td><td>64.5%</td><td>0.0%</td><td class="dsm-minus">-2,867</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ラグナドール</td><td>2</td><td>219</td><td>61.1%</td><td>0.0%</td><td class="dsm-minus">-511</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ウルトラミラクルジャグラー</td><td>2</td><td>191</td><td>59.9%</td><td>0.0%</td><td class="dsm-minus">-460</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">L南国育ち SPECIAL</td><td>1</td><td>1,968</td><td>59.7%</td><td>0.0%</td><td class="dsm-minus">-2,380</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">Vivy ‐Fluorite Eye&#x27;s Song‐</td><td>1</td><td>1,285</td><td>58.1%</td><td>0.0%</td><td class="dsm-minus">-1,616</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">ダーリン・イン・ザ・フランキス</td><td>1</td><td>921</td><td>51.4%</td><td>0.0%</td><td class="dsm-minus">-1,344</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">主役は銭形5</td><td>1</td><td>634</td><td>49.2%</td><td>0.0%</td><td class="dsm-minus">-967</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">吉宗</td><td>1</td><td>225</td><td>49.0%</td><td>0.0%</td><td class="dsm-minus">-344</td></tr>
-<tr><td class="dsm-center"><span class="dsm-nomark">−</span></td><td class="dsm-left">からくりサーカス2</td><td>1</td><td>347</td><td>44.5%</td><td>0.0%</td><td class="dsm-minus">-578</td></tr></tbody></table></div></details>
-        </section>
-<!-- DAILY_SUMMARY_MINREPO_SECTION_END -->
 
         <!-- ② 主要機種の差枚状況ランキング (グラフ) -->
         <section class="p-6 glass rounded-2xl space-y-4">
@@ -303,6 +256,19 @@
                 </div>
             </div>
         </section>
+<!-- EXPERT_PREDICTION_PANEL_SECTION_START -->
+        <section id="expert-prediction-section" class="p-6 glass rounded-2xl space-y-4">
+            <div class="exp-header">
+                <div class="exp-title-group">
+                    <span class="exp-icon">🎓</span>
+                    <h2 class="text-xl font-bold">専門家予想（梅屋シン）</h2>
+                </div>
+                <span class="exp-rate-pill">通常版 直近28日 的中率：<b>32.1%</b>（9/28）</span>
+            </div>
+            <div class="exp-block"><div class="exp-block-head"><h3 class="exp-block-title">明日の予想（2026/12/09 向け）</h3><span class="exp-block-note">※ 強化版は 2026/12/10 向けより掲載開始予定</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div><h4 class="exp-col-title">🤡 ジャグラー系</h4><div class="exp-stack"><div class="exp-card"><div class="exp-card-top"><div class="exp-badges"><span class="exp-track-reg">通常版</span></div><span class="exp-conf">信頼度：<b>高</b></span></div><div class="exp-machine-row"><span class="exp-unit">#55</span><span class="exp-machine">ゴーゴージャグラー3</span></div></div></div></div><div><h4 class="exp-col-title">⚡ スマスロ・その他</h4><p class="exp-empty">該当なし</p></div></div></div>
+            <div class="exp-block"><div class="exp-block-head"><h3 class="exp-block-title">昨日の答え合わせ（2026/12/08 分）</h3><span class="exp-block-note">※ 強化版：精算待ち（初回精算は 2026/12/10 向け分）</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div><h4 class="exp-col-title">🤡 ジャグラー系</h4><div class="exp-stack"><div class="exp-card"><div class="exp-card-top"><div class="exp-badges"><span class="exp-track-reg">通常版</span><span class="exp-res-miss">不的中</span></div></div><div class="exp-machine-row"><span class="exp-unit">#216</span><span class="exp-machine">ハッピージャグラーVIII</span></div><div class="exp-actuals"><span>差枚：<span class="exp-diff-minus">-138枚</span></span><span>G数：<b>314G</b></span></div></div></div></div><div><h4 class="exp-col-title">⚡ スマスロ・その他</h4><p class="exp-empty">該当なし</p></div></div></div>
+        </section>
+<!-- EXPERT_PREDICTION_PANEL_SECTION_END -->
 
         <!-- ④ AI予測答え合わせ ＆ 当日実績分析 -->
         <section class="p-6 glass rounded-2xl space-y-6">
